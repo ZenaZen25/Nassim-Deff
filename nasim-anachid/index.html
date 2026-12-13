@@ -1,0 +1,504 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>كناش أناشيد نسيم</title>
+  <meta name="description" content="Libretto digitale di anachid: si apre con un QR code e si canta insieme.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Reem+Kufi:wght@500;700&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!--
+  COME SI MODIFICA QUESTO FILE
+  ----------------------------
+  Ogni anachid è un blocco <article class="song"> ... </article>. L'ordine dei blocchi è l'ordine nell'indice.
+  Numeri, indice e pulsanti li crea app.js da solo.
+
+  Dentro un anachid:
+    <p>testo arabo<i class="ph">fonetica</i></p>                       riga semplice, con fonetica
+    <p>testo arabo <b class="x">×٣</b><i class="ph">fonetica</i></p>   riga ripetuta (compare ×٣)
+    <p class="pair"><span>metà 1</span><span>metà 2</span><i class="ph">fonetica</i></p>   due metà affiancate
+    <div class="laz">لازمة</div>                                       etichetta ritornello
+    <div class="gap"></div>                                            ornamento tra due strofe
+    <p class="note">ripeti questa parte</p>                            piccola nota
+  La fonetica (<i class="ph">) è facoltativa: se la togli da una riga, quella riga non la mostra.
+  Il nome del gruppo si cambia nel <h1> qui sotto e nel <title> in alto.
+-->
+
+<!-- Disegni riusati in tutta la pagina (stelle, fiori, luna, lanterna) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="star8o" viewBox="0 0 48 48">
+      <g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round">
+        <rect x="9" y="9" width="30" height="30"/>
+        <rect x="9" y="9" width="30" height="30" transform="rotate(45 24 24)"/>
+      </g>
+    </symbol>
+    <symbol id="star8f" viewBox="0 0 48 48">
+      <g fill="currentColor">
+        <rect x="9" y="9" width="30" height="30"/>
+        <rect x="9" y="9" width="30" height="30" transform="rotate(45 24 24)"/>
+      </g>
+    </symbol>
+    <symbol id="flower" viewBox="0 0 48 48">
+      <g fill="currentColor" fill-opacity=".62">
+        <ellipse cx="24" cy="12" rx="6" ry="11"/>
+        <ellipse cx="24" cy="12" rx="6" ry="11" transform="rotate(60 24 24)"/>
+        <ellipse cx="24" cy="12" rx="6" ry="11" transform="rotate(120 24 24)"/>
+        <ellipse cx="24" cy="12" rx="6" ry="11" transform="rotate(180 24 24)"/>
+        <ellipse cx="24" cy="12" rx="6" ry="11" transform="rotate(240 24 24)"/>
+        <ellipse cx="24" cy="12" rx="6" ry="11" transform="rotate(300 24 24)"/>
+      </g>
+      <circle cx="24" cy="24" r="4.5" fill="currentColor"/>
+    </symbol>
+    <symbol id="crescent" viewBox="6 0 36 48">
+      <path d="M32 4A20 20 0 0 0 32 44A26 26 0 0 1 32 4Z" fill="currentColor"/>
+    </symbol>
+    <symbol id="lantern" viewBox="0 0 40 90">
+      <g stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round">
+        <path d="M20 0V10" fill="none"/>
+        <path d="M12 19L20 10L28 19Z" fill="currentColor" fill-opacity=".5"/>
+        <path d="M11 19H29L34 44L27 66H13L6 44Z" fill="currentColor" fill-opacity=".22"/>
+        <path d="M15.5 58V39a4.5 4.5 0 0 1 9 0V58" fill="currentColor" fill-opacity=".35"/>
+        <path d="M14 66H26L23 74H17Z" fill="currentColor" fill-opacity=".5"/>
+        <path d="M20 74V84" fill="none"/>
+      </g>
+      <circle cx="20" cy="86" r="2.6" fill="currentColor"/>
+    </symbol>
+  </defs>
+</svg>
+
+<!-- Fiori, stelle e lune che salgono piano piano: le crea app.js -->
+<div id="bg" aria-hidden="true"></div>
+
+<main id="app" class="wrap" dir="rtl" lang="ar">
+
+  <!-- ===================== COPERTINA E INDICE ===================== -->
+  <section id="home" class="page">
+    <p class="bism">بسم الله الرحمن الرحيم</p>
+
+    <header class="cover">
+      <svg class="lantern lt1" aria-hidden="true"><use href="#lantern"/></svg>
+      <svg class="lantern lt2" aria-hidden="true"><use href="#lantern"/></svg>
+
+      <svg class="arch" viewBox="0 0 300 340" aria-hidden="true">
+        <path class="fillp" d="M42 340V300C10 280 6 220 18 180C34 120 100 60 150 8C200 60 266 120 282 180C294 220 290 280 258 300V340Z"/>
+        <path class="o" d="M42 340V300C10 280 6 220 18 180C34 120 100 60 150 8C200 60 266 120 282 180C294 220 290 280 258 300V340"/>
+        <path class="i" d="M42 340V300C10 280 6 220 18 180C34 120 100 60 150 8C200 60 266 120 282 180C294 220 290 280 258 300V340" transform="translate(150 340) scale(.9) translate(-150 -340)"/>
+        <path class="o" d="M30 338H270"/>
+      </svg>
+
+      <div class="cover-in">
+        <svg class="cstar" viewBox="0 0 48 48" aria-hidden="true">
+          <g class="spin">
+            <rect x="9" y="9" width="30" height="30"/>
+            <rect x="9" y="9" width="30" height="30" transform="rotate(45 24 24)"/>
+          </g>
+          <circle class="core" cx="24" cy="24" r="3.2"/>
+        </svg>
+        <p class="eyebrow">كناش الأناشيد</p>
+        <h1>نسيم</h1>
+        <p class="lead">اختاري نشيد و غني معانا</p>
+      </div>
+    </header>
+
+    <ul id="index" class="list"></ul>
+
+    <details class="key" dir="ltr" lang="fr">
+      <summary>Phonétique : comment lire ?</summary>
+      <p>Sur la page d'un nashid, le bouton « Phonétique » affiche ou cache la lecture en lettres latines.</p>
+      <ul>
+        <li><b>3</b> = ع</li>
+        <li><b>7</b> = ح</li>
+        <li><b>9</b> = ق</li>
+        <li><b>kh</b> = خ</li>
+        <li><b>gh</b> = غ</li>
+        <li><b>ch</b> = ش</li>
+        <li><b>ou</b> = و (voyelle)</li>
+        <li><b>w</b> = و (consonne)</li>
+      </ul>
+    </details>
+  </section>
+
+  <!-- ===================== ANACHID ===================== -->
+
+  <!-- 1 -->
+  <article class="song">
+    <h2>صليوا معانا على النبي</h2>
+    <p>صليوا معانا على النبي للي مينسانا <b class="x">×٣</b><i class="ph">Salliw ma3ana 3la nnabi lli mayensana</i></p>
+    <p>يا ميمتي يا ميمتي شكون داني و نزور الهادي<i class="ph">Ya mimti ya mimti chkoun dani w nzour lhadi</i></p>
+    <p>الصادق الأمين النبي يا حاضيرين <b class="x">×٢</b><i class="ph">Sadiq lamin nnabi ya 7adirine</i></p>
+    <p>ميمتي يا ميمتي شكون داني نزور الهادي<i class="ph">Mimti ya mimti chkoun dani nzour lhadi</i></p>
+    <p>ميمتي يا ميمتي شكون داني و نزور الغالي<i class="ph">Mimti ya mimti chkoun dani w nzour lghali</i></p>
+    <div class="laz">لازمة</div>
+    <div class="gap"></div>
+    <p>سيدنا محمد النبي يا الممجد<i class="ph">Sidna Mouhammad nnabi ya lmoumajjad</i></p>
+    <p>نبينا طه شفيعنا يوم القيامة<i class="ph">Nabina Taha chafi3na yawm lqiyama</i></p>
+    <p>ميمتي يا ميمتي شكون داني نزور الهادي<i class="ph">Mimti ya mimti chkoun dani nzour lhadi</i></p>
+    <p>ميمتي يا ميمتي شكون داني و نزور الغالي<i class="ph">Mimti ya mimti chkoun dani w nzour lghali</i></p>
+    <div class="laz">لازمة</div>
+    <div class="gap"></div>
+    <p>اااااها آآآها<i class="ph">Aaaaaha aaaaha</i></p>
+    <p>الصادق الأمين النبي يا عاشقين<i class="ph">Sadiq lamin nnabi ya 3ach9ine</i></p>
+    <p>نبينا طه يا شفيعنا يا مول العمامة<i class="ph">Nabina Taha ya chafi3na ya moul l3imama</i></p>
+    <p>ميمتي يا ميمتي شكون داني نزور الهادي<i class="ph">Mimti ya mimti chkoun dani nzour lhadi</i></p>
+    <p>ميمتي يا ميمتي شكون داني و نزور الغالي<i class="ph">Mimti ya mimti chkoun dani w nzour lghali</i></p>
+    <div class="laz">لازمة</div>
+    <div class="gap"></div>
+    <p>اااااها آآآها<i class="ph">Aaaaaha aaaaha</i></p>
+    <p>الصلاة و السلام على النبي العربي، الله الله <b class="x">×٢</b><i class="ph">Ssalat w ssalam 3la nnabi l3arabi, Allah Allah</i></p>
+    <p>سيدنا محمد الساكن قلبي وا يا التهامي<i class="ph">Sidna Mouhammad ssakin 9albi wa ya ttahami</i></p>
+    <p>صلو صلو صلو سيدنا النبي عليه السلام<i class="ph">Sallou sallou sallou sidna nnabi 3lih ssalam</i></p>
+    <p>صلو صلو صلو سيد العربي عليه التمام<i class="ph">Sallou sallou sallou sid l3arbi 3lih ttamam</i></p>
+    <div class="gap"></div>
+    <p>آه آه<i class="ph">Ah ah</i></p>
+    <p>الصلاة و السلام على النبي المختار، الله الله<i class="ph">Ssalat w ssalam 3la nnabi lmoukhtar, Allah Allah</i></p>
+    <p>سيدنا محمد خير البشر وا يا التهامي<i class="ph">Sidna Mouhammad khir lbachar wa ya ttahami</i></p>
+    <p>صلو صلو صلو سيد النبي عليه السلام <b class="x">×٢</b><i class="ph">Sallou sallou sallou sid nnabi 3lih ssalam</i></p>
+    <p>صلو صلو صلو سيد العربي زين و تمام<i class="ph">Sallou sallou sallou sid l3arbi zine w tamam</i></p>
+    <p class="note">تعاود هاد المقطع</p>
+    <div class="gap"></div>
+    <p>آه آه<i class="ph">Ah ah</i></p>
+    <p>خوتنا يا سلام هزو القرآن<i class="ph">Khoutna ya salam hzzou lqour'an</i></p>
+    <p>زيدو بينا القدام الى خيايت دابا تزيان<i class="ph">Zidou bina lqoddam ila khyayt daba tziyan</i></p>
+    <p>واها البنات واها البنات صلو على زين الصفات، محمد نبينا<i class="ph">Waha lbanat waha lbanat sallou 3la zine ssifat, Mouhammad nabina</i></p>
+    <div class="laz">لازمة</div>
+    <p>والله ما نخمم و لا نهز في قلبي، خلي همومي تصرف دابا يفرج ربي <b class="x">×٢</b><i class="ph">Wallah ma nkhammem w la nhezz f 9albi, khelli houmoumi tsarref daba yfarrej rabbi</i></p>
+    <p>واها البنات واها البنات صلو على زين الصفات، محمد نبينا<i class="ph">Waha lbanat waha lbanat sallou 3la zine ssifat, Mouhammad nabina</i></p>
+    <div class="laz">لازمة</div>
+    <p>سمعي يا خيتي سمعي يا جارة، لا تيقي فالدنيا والدنيا راه غدارة<i class="ph">Sma3i ya khti sma3i ya jara, la tti9i fddounya wddounya rah ghaddara</i></p>
+    <p>واها البنات واها البنات صلو على زين الصفات، محمد نبينا<i class="ph">Waha lbanat waha lbanat sallou 3la zine ssifat, Mouhammad nabina</i></p>
+    <div class="laz">لازمة</div>
+    <p>قالو ليا درتي وأنا شي ما درتو، وحق ربي المعبود حجابي لا حيدتو<i class="ph">9alou liya derti w ana chi ma dertou, w 7a9 rabbi lma3boud 7ijabi la 7iydtou</i></p>
+    <p>واها البنات واها البنات صلو على زين الصفات، محمد نبينا<i class="ph">Waha lbanat waha lbanat sallou 3la zine ssifat, Mouhammad nabina</i></p>
+    <div class="laz">لازمة</div>
+  </article>
+
+  <!-- 2 -->
+  <article class="song">
+    <h2>قولي لي واش انت بخير</h2>
+    <p class="pair"><span>قولي لي واش انت بخير</span><span>وا بغيت نشوفك فاص افاص يا عز الناس</span><i class="ph">9oulli li wach nta bkhir, wa bghit nchoufek fass a fass ya 3izz nnass</i></p>
+    <p>قولي لي واش نتي بخير<i class="ph">9oulli li wach nti bkhir</i></p>
+    <p class="pair"><span>وا قولي واش انت لباس يا</span><span>عز الناس</span><i class="ph">Wa 9oulli wach nti lebas ya 3izz nnass</i></p>
+    <p>قولي واش انت بخييييير <b class="x">×٢</b><i class="ph">9oulli wach nti bkhiiiir</i></p>
+    <p>وبغيت نشوفك فاص افاص يا عز الناس<i class="ph">W bghit nchoufek fass a fass ya 3izz nnass</i></p>
+    <p>ولي بغا يشوفك اش يديييير <b class="x">×٢</b><i class="ph">W lli bgha ychoufek ach ydiiiir</i></p>
+    <p>يا الميمة دعي معايا و دعي معايا<i class="ph">Ya lmima d3i m3aya w d3i m3aya</i></p>
+    <p>و رضاتك راها معايا <b class="x">×٢</b><i class="ph">W rdatek raha m3aya</i></p>
+    <div class="laz">لازمة</div>
+    <div class="gap"></div>
+    <p>رواح الالة نطلعو للجبالة <b class="x">×٢</b><i class="ph">Rouwa7 lalla ntal3ou ljbala</i></p>
+    <p>ياو نشوف الزين كيخلقو مولانا<i class="ph">Yaw nchouf zzine kikhal9o moulana</i></p>
+    <div class="laz">لازمة</div>
+    <div class="gap"></div>
+    <p class="pair"><span>يا الميمة و دعي معايا</span><span>سيدي يا ربي و يكمل رجايا</span><i class="ph">Ya lmima w d3i m3aya, sidi ya rabbi w ykammel rjaya</i></p>
+    <p class="pair"><span>لا بريا لا تيليفون</span><span>لا فين تكون خليتي عقلي مشطون</span><i class="ph">La briya la telifoun, la fin tkoun khelliti 3a9li mchtoun</i></p>
+    <p>وا خليتي عقلي مشطون<i class="ph">Wa khelliti 3a9li mchtoun</i></p>
+    <div class="laz">لازمة</div>
+    <div class="gap"></div>
+    <p class="pair"><span>وا صلي يالالة و زيدي في صلاتو</span><span>سيدي محمد يا شفيع امتو</span><i class="ph">Wa salli ya lalla w zidi f salato, sidi Mouhammad ya chafi3 oummatou</i></p>
+    <div class="laz">لازمة</div>
+    <div class="gap"></div>
+    <p>اه اه اه اه<i class="ph">Ah ah ah ah</i></p>
+    <p>صحاب البارود و الكارابيلا <b class="x">×١٠</b><i class="ph">S7ab lbaroud w lkarabila</i></p>
+    <p class="pair"><span>الطاكسي خالصة لي لباب المارصي</span><span>صحاب البارود</span><i class="ph">Ttaksi khalsa li lbab lmarsi, s7ab lbaroud</i></p>
+    <div class="laz">لازمة</div>
+    <div class="gap"></div>
+    <p>واه يا العالي واه يا العالي و داويلي حالي<i class="ph">Wah ya l3ali wah ya l3ali w dawili 7ali</i></p>
+    <div class="laz">لازمة</div>
+    <div class="gap"></div>
+    <p class="pair"><span>لالة وهيا لالة خلي يا لالة لقوال يقول</span><span>كل من قالو ما همني و انا بعدا خليت</span><i class="ph">Lalla w hiya lalla khalli ya lalla l9awal y9oul, koul men 9alou ma hemmni w ana ba3da khlit</i></p>
+    <p>ليهم الله<i class="ph">Lihoum Allah</i></p>
+    <p>هادي مسحها لالة وهيا لالة هز لبارود في دكالة، ميمتي واش كاين شي خيالة هز لبارود في دكالة<i class="ph">Hadi mse7ha lalla w hiya lalla hezz lbaroud f Doukkala, mimti wach kayn chi khiyala hezz lbaroud f Doukkala</i></p>
+    <p class="pair"><span>لالة وهيا لالة خلي يا لالة لقوال يقول</span><span>كل من قالو ما همني و انا بعدا خليت</span><i class="ph">Lalla w hiya lalla khalli ya lalla l9awal y9oul, koul men 9alou ma hemmni w ana ba3da khlit</i></p>
+    <p>ليهم الله<i class="ph">Lihoum Allah</i></p>
+    <p>وطالقت لالة <b class="x">×٦</b><i class="ph">W tal9at lalla</i></p>
+    <p>دوك الشعور في غابة خلوية، ما يرويها غير الزيوت و حناني وردية<i class="ph">Douk chou3our f ghaba khalawiya, ma yrawiha ghir zzyout w 7nani wardiya</i></p>
+    <p class="pair"><span>والى جات و الى جات سالوها واش بغات</span><span>عطيها زورة في النبي عطيها شي حجة</span><i class="ph">W ila jat w ila jat salouha wach bghat, 3tiha zoura f nnabi 3tiha chi 7ajja</i></p>
+  </article>
+
+  <!-- 3 -->
+  <article class="song">
+    <h2>أنت خالق الأكوان</h2>
+    <p class="pair"><span>أنت خالق الأكوان</span><span>يا رحيم يا رحمان</span><i class="ph">Anta khaliqou l'akwan, ya Rahimou ya Rahman</i></p>
+    <p class="pair"><span>أنت أنزلت الفرقان</span><span>بسم الله آه آه بسم الله</span><i class="ph">Anta anzalta lfourqan, bismillah ah ah bismillah</i></p>
+    <p class="pair"><span>لولاك الدجى حالك</span><span>ربي و السوى هالك</span><i class="ph">Laoulak ddoja 7alik, rabbi w ssiwa halik</i></p>
+    <p class="pair"><span>فيا حبذا سالك</span><span>فضل الله آه آه فضل الله</span><i class="ph">Fa ya 7abbadha salik, fadlou Llah ah ah fadlou Llah</i></p>
+    <div class="laz">لازمة</div>
+    <div class="gap"></div>
+    <p class="pair"><span>صاحِ دعني في ذكري</span><span>واعذر فالهوى عذري</span><i class="ph">Sa7i da3ni fi dhikri, wa3dhir fil hawa 3odhri</i></p>
+    <p class="pair"><span>أنا ليس في سري</span><span>إلا الله آه آه إلا الله</span><i class="ph">Ana laysa fi sirri, illa Llah ah ah illa Llah</i></p>
+    <div class="laz">لازمة</div>
+    <div class="gap"></div>
+    <p class="pair"><span>فيه غبت عن فكري</span><span>حيث نشوة الذكر</span><i class="ph">Fihi ghibtou 3an fikri, 7aythou nachwatou dhdhikr</i></p>
+    <p class="pair"><span>فله محض الشكر</span><span>جل الله آه آه جل الله</span><i class="ph">Falahou ma7da chchoukr, jalla Llah ah ah jalla Llah</i></p>
+    <div class="laz">لازمة</div>
+    <div class="gap"></div>
+    <p class="pair"><span>قد محا السوى وجدي</span><span>لست في الهوى وحدي</span><i class="ph">Qad ma7a ssiwa wajdi, lastou fil hawa wa7di</i></p>
+    <p class="pair"><span>من فخري ليس عندي</span><span>غير الله آه آه غير الله</span><i class="ph">Min fakhri laysa 3indi, ghayrou Llah ah ah ghayrou Llah</i></p>
+    <div class="laz">لازمة</div>
+    <div class="gap"></div>
+    <p class="pair"><span>نحن ربنا نذكر</span><span>ثم غيره نهجر</span><i class="ph">Na7nou rabbana nadhkour, thouma ghayrahou nahjour</i></p>
+    <p class="pair"><span>حبذا لنا تنظر</span><span>عين الله آه آه عين الله</span><i class="ph">7abbadha lana tandhour, 3aynou Llah ah ah 3aynou Llah</i></p>
+  </article>
+
+  <!-- 4 -->
+  <article class="song">
+    <h2>بسم الله بدينا</h2>
+    <p>بسم الله بدينا يا أحد يا الرحماني<i class="ph">Bismillah bdina ya A7ad ya Rahmani</i></p>
+    <p>و على نبينا صلينا يا أحد يا الرحماني<i class="ph">W 3la nabina sallina ya A7ad ya Rahmani</i></p>
+    <p>و للي مبدا بسم الله ربي ميتمم رجاه<i class="ph">W lli mbda bismillah rabbi mitemmem rjah</i></p>
+    <p>و صلو يا الحاضرات صلو على زين الصفات<i class="ph">W sallou ya l7adirat sallou 3la zine ssifat</i></p>
+    <p>وصلو يا العاشقات صلو على زين الصفات<i class="ph">W sallou ya l3ach9at sallou 3la zine ssifat</i></p>
+    <p>و ذكروني نذكركم هذا كلام الله<i class="ph">W dkerouni ndkerkoum hada kalam Allah</i></p>
+    <p>الله يا الرحماني <b class="x">×٣</b><i class="ph">Allah ya Rahmani</i></p>
+    <div class="laz">لازمة</div>
+    <div class="gap"></div>
+    <p>وبسم الله بدينا وعلى نبينا صلينا<i class="ph">W bismillah bdina w 3la nabina sallina</i></p>
+    <p>وصلو يا العاشقات صلو على زين الصفات<i class="ph">W sallou ya l3ach9at sallou 3la zine ssifat</i></p>
+    <p>وا من هوايا واحد واحد هو الله<i class="ph">Wa men hawaya wa7ed wa7ed houwa Allah</i></p>
+    <p>وا من هوا اثنين آدم و حواء<i class="ph">Wa men hwa tnin Adam w 7awwa</i></p>
+    <p>وا من هومايا ثلاثة أعذار موسى<i class="ph">Wa men houmaya tlata a3dar Moussa</i></p>
+    <p>وا من هومايا أربع كتب<i class="ph">Wa men houmaya arba3 koutoub</i></p>
+    <p>الله يا الرحماني <b class="x">×٤</b><i class="ph">Allah ya Rahmani</i></p>
+    <div class="gap"></div>
+    <p>و من هومايا 5 خمس صلوات<i class="ph">W men houmaya khamsa : khams salawat</i></p>
+    <p>ومن هومايا 6 وا ستة من شوال<i class="ph">W men houmaya sitta : wa stta men chaouwal</i></p>
+    <p>ومن هومايا 7 سبع سموات<i class="ph">W men houmaya sab3a : sab3 samawat</i></p>
+    <p>ومن هومايا 8 حملة العرش<i class="ph">W men houmaya tmanya : 7amalat l3arch</i></p>
+    <p>ومن هومايا 9 تسعة رهط<i class="ph">W men houmaya tis3a : tis3a rahat</i></p>
+    <p>و من هومايا 10 أصحاب الروضة<i class="ph">W men houmaya 3achra : as7ab rrawda</i></p>
+    <p>الله يا الرحماني <b class="x">×٤</b><i class="ph">Allah ya Rahmani</i></p>
+  </article>
+
+  <!-- 5 -->
+  <article class="song">
+    <h2>وينك يلي تحب الله</h2>
+    <p>وينك يلي تحب الله ورسول الله<i class="ph">Wink lli ta7eb Allah w Rassoul Allah</i></p>
+    <p>وينك يلي تخاف الله وعقاب الله<i class="ph">Wink lli takhaf Allah w 3i9ab Allah</i></p>
+    <p>وينك يلي تحب الله ورسول الله<i class="ph">Wink lli ta7eb Allah w Rassoul Allah</i></p>
+    <div class="gap"></div>
+    <p>صلوا على زين الحلل مالو مثيل<i class="ph">Sallou 3la zine l7oulal malou mthil</i></p>
+    <div class="gap"></div>
+    <p class="pair"><span>صلوا على البلج اللامع آيا سامع</span><span>محمد صاحب الشفاعة كحيل العين</span><i class="ph">Sallou 3la lbalj llami3 aya sami3, Mouhammad sa7ib chchafa3a ka7il l3in</i></p>
+    <div class="laz">لازمة</div>
+    <p class="pair"><span>صلوا على هذا الرسول خير الرسول</span><span>والنور من وجهو ساطع ضاوي الجبين</span><i class="ph">Sallou 3la hada rrassoul khir rrassoul, w nnour men wejhou sati3 dawi ljbin</i></p>
+    <div class="laz">لازمة</div>
+    <p class="pair"><span>صلوا على بدر التمام زين يا سلام</span><span>محمد صاحب الشفاعة كحيل العين</span><i class="ph">Sallou 3la badr ttamam zine ya salam, Mouhammad sa7ib chchafa3a ka7il l3in</i></p>
+    <div class="laz">لازمة</div>
+    <p class="pair"><span>صلوا صلوا يا جماعة محبة وطاعة</span><span>محمد صاحب الشفاعة كحيل العين</span><i class="ph">Sallou sallou ya jama3a ma7abba w ta3a, Mouhammad sa7ib chchafa3a ka7il l3in</i></p>
+  </article>
+
+  <!-- 6 -->
+  <article class="song">
+    <h2>يا المسلمة ذكري الله</h2>
+    <p class="pair"><span>يا المسلمة ذكري الله</span><span>الله الله</span><i class="ph">Ya lmouslima dkeri Allah, Allah Allah</i></p>
+    <p class="pair"><span>صلي على رسول الله</span><span>الله الله</span><i class="ph">Salli 3la Rassoul Allah, Allah Allah</i></p>
+    <p class="pair"><span>صلو على رسول الله</span><span>لا إله إلا الله</span><i class="ph">Sallou 3la Rassoul Allah, la ilaha illa Allah</i></p>
+    <div class="gap"></div>
+    <p class="pair"><span>وذكرو تيحلى ليا</span><span>الله الله</span><i class="ph">W dkerou ti7la liya, Allah Allah</i></p>
+    <p class="pair"><span>وفي الصباح و العشية</span><span>الله الله</span><i class="ph">W f sba7 w l3chiya, Allah Allah</i></p>
+    <p class="pair"><span>وفي الصباح و العشية</span><span>لا إله إلا الله</span><i class="ph">W f sba7 w l3chiya, la ilaha illa Allah</i></p>
+    <div class="gap"></div>
+    <p class="pair"><span>وهي خير ما نقول</span><span>الله الله</span><i class="ph">W hiya khir ma n9oul, Allah Allah</i></p>
+    <p class="pair"><span>وهي شفاء الصدور</span><span>الله الله</span><i class="ph">W hiya chifa' ssdour, Allah Allah</i></p>
+    <p class="pair"><span>وهي شفاء الصدور</span><span>لا إله إلا الله</span><i class="ph">W hiya chifa' ssdour, la ilaha illa Allah</i></p>
+    <div class="gap"></div>
+    <p class="pair"><span>ولا إله إلا الله</span><span>الله الله</span><i class="ph">W la ilaha illa Allah, Allah Allah</i></p>
+    <p class="pair"><span>تبقى عالية بإذن الله</span><span>الله الله</span><i class="ph">Tb9a 3aliya b idn Allah, Allah Allah</i></p>
+    <p class="pair"><span>تبقى عالية بإذن الله</span><span>لا إله إلا الله</span><i class="ph">Tb9a 3aliya b idn Allah, la ilaha illa Allah</i></p>
+    <div class="gap"></div>
+    <p class="pair"><span>وهي ثقيلة في الميزان</span><span>الله الله</span><i class="ph">W hiya t9ila f lmizan, Allah Allah</i></p>
+    <p class="pair"><span>وخفيفة على اللسان</span><span>الله الله</span><i class="ph">W khfifa 3la llssan, Allah Allah</i></p>
+    <p class="pair"><span>وعالية عند الرحمان</span><span>لا إله إلا الله</span><i class="ph">W 3aliya 3ind rra7man, la ilaha illa Allah</i></p>
+  </article>
+
+  <!-- 7 -->
+  <article class="song">
+    <h2>أهل المحبة قالولي</h2>
+    <p class="pair"><span>أهل المحبة قالولي</span><span>إذا بلاك الله بها</span><i class="ph">Ahl lma7abba 9alouli, ila blak Allah biha</i></p>
+    <p class="pair"><span>راه مقامها عالي غالي</span><span>أهل الكتب حارو فيها</span><i class="ph">Rah ma9amha 3ali ghali, ahl lkotob 7arou fiha</i></p>
+    <p class="pair"><span>أنا راقد في منامي</span><span>واهل الله وقفوا عليا</span><i class="ph">Ana ra9ed f manami, w ahl Allah w9afou 3liya</i></p>
+    <p class="pair"><span>قالوا لي قم يا النايم</span><span>تذكر الله الدايم</span><i class="ph">9alou li 9oum ya nnayem, tdker Allah ddayem</i></p>
+    <div class="gap"></div>
+    <p class="pair"><span>الناس قالت لي بدعي</span><span>وأنا طريقي منجورة</span><i class="ph">Nnass 9alat li bid3i, w ana tri9i mnjoura</i></p>
+    <p class="pair"><span>إلى صفيت مع ربي</span><span>العبد ما منو ضرورة</span><i class="ph">Ila safit m3a rabbi, l3abd ma mennou daroura</i></p>
+  </article>
+
+  <!-- 8 -->
+  <article class="song">
+    <h2>أرجال الله</h2>
+    <p>أرجال الله<i class="ph">Arjal Allah</i></p>
+    <p>أرجال الله<i class="ph">Arjal Allah</i></p>
+    <p>فاش جات النوبة من عنده الساروت يحل الباب<i class="ph">Fach jat nnouba men 3endou ssarout y7ell lbab</i></p>
+    <div class="gap"></div>
+    <p class="pair"><span>ياك حنا زوار</span><span>ياك حنا زوار</span><i class="ph">Yak 7na zouwar, yak 7na zouwar</i></p>
+    <p>طالبين التوبة طلبو الله لينا يجمع الأحباب<i class="ph">Talbine ttouba tlbou Allah lina yjem3 la7bab</i></p>
+    <div class="gap"></div>
+    <p>ابابا أنا خديم رسول الله ايلا رضاني<i class="ph">Ababa ana khedim Rassoul Allah ila rdani</i></p>
+    <p>ابابا أنا خديم حبيب الله سيد الرجالي<i class="ph">Ababa ana khedim 7bib Allah sid rrijal</i></p>
+    <div class="gap"></div>
+    <p>أرجال الله<i class="ph">Arjal Allah</i></p>
+    <p>أرجال الله<i class="ph">Arjal Allah</i></p>
+    <p>فاش جات النوبة من عنده الساروت يحل الباب<i class="ph">Fach jat nnouba men 3endou ssarout y7ell lbab</i></p>
+  </article>
+
+  <!-- 9 -->
+  <article class="song">
+    <h2>قمر سيدنا النبي</h2>
+    <p>قمر، قمر، قمر سيدنا النبي، قمر<i class="ph">9amar, 9amar, 9amar sidna nnabi, 9amar</i></p>
+    <p>وجميل، وجميل، وجميل سيدنا النبي، وجميل<i class="ph">W jamil, w jamil, w jamil sidna nnabi, w jamil</i></p>
+    <div class="gap"></div>
+    <p>وكف المصطفى كالورد نادي، الله الله<i class="ph">W kaffou lmoustafa kalwardi nadi, Allah Allah</i></p>
+    <p>وعطرها يبقى إذا مست أيادي، الله الله<i class="ph">W 3itrouha yab9a idha massat ayadi, Allah Allah</i></p>
+    <p>وعم ناولها كل العبادي <b class="x">×٢</b><i class="ph">W 3amm nawalha koulla l3ibadi</i></p>
+    <p>وعم ناولها كل العبادي، حبيب الله يا خير البريا<i class="ph">W 3amm nawalha koulla l3ibadi, 7abib Allah ya khayra lbariya</i></p>
+    <div class="laz">لازمة</div>
+    <div class="gap"></div>
+    <p>ولا ظل له بل كان نورا، الله الله<i class="ph">W la dhilla lahou bal kana nouran, Allah Allah</i></p>
+    <p>تنال الشمس منه و البدورا، الله الله<i class="ph">Tanalou chchamsou minhou w lboudoura, Allah Allah</i></p>
+    <p>ولم يكن الهدى لولا ظهوره <b class="x">×٣</b><i class="ph">W lam yakoun lhouda laoula dhouhourih</i></p>
+    <p>وكل الكون أنار ظهوره<i class="ph">W koullou lkawn anara dhouhourih</i></p>
+  </article>
+
+  <!-- 10 -->
+  <article class="song">
+    <h2>يما يالالة صاليو عليه</h2>
+    <p>يما يالالة صاليو عليه، الله <b class="x">×٢</b><i class="ph">Yema ya lalla saliw 3lih, Allah</i></p>
+    <p>يما يالالة صاليو على سيدنا محمد ويالعاشقات صاليو عليه<i class="ph">Yema ya lalla saliw 3la sidna Mouhammad w ya l3ach9at saliw 3lih</i></p>
+    <p>يما يالالة شايقة نزورو، الله <b class="x">×٢</b><i class="ph">Yema ya lalla chai9a nzourou, Allah</i></p>
+    <p>يما يالالة شايقة نزورو هو وصحابو ويالعاشقات صاليو عليه<i class="ph">Yema ya lalla chai9a nzourou houwa w sa7abou w ya l3ach9at saliw 3lih</i></p>
+    <p>يما يالالة كينديرو بعدا، الله <b class="x">×٢</b><i class="ph">Yema ya lalla kindirou ba3da, Allah</i></p>
+    <p>يما يالالة كينديرو بعدا على فراق الكعبة ويالعاشقات صاليو عليه<i class="ph">Yema ya lalla kindirou ba3da 3la fraq lka3ba w ya l3ach9at saliw 3lih</i></p>
+    <p>يما يالالة راهما حبابي، الله <b class="x">×٢</b><i class="ph">Yema ya lalla rahouma 7bibi, Allah</i></p>
+    <p>يما يالالة راهما حبابي هو وصحابو ويالعاشقات صاليو عليه<i class="ph">Yema ya lalla rahouma 7bibi houwa w sa7abou w ya l3ach9at saliw 3lih</i></p>
+    <div class="gap"></div>
+    <p>والصلاة و السلام عليك يا رسول الله، آها الله الله أمولاي<i class="ph">W ssalat w ssalam 3lik ya Rassoul Allah, aha Allah Allah amoulay</i></p>
+    <p>سال عليا و نسال عليك المحبة لله، آها الله الله أمولاي<i class="ph">Sal 3liya w nsal 3lik lma7abba li Llah, aha Allah Allah amoulay</i></p>
+    <div class="laz">لازمة</div>
+    <p>محلاها ساعة مع الجماعة، آها الله الله أمولاي<i class="ph">Ma7lahah sa3a m3a ljama3a, aha Allah Allah amoulay</i></p>
+    <div class="laz">لازمة</div>
+    <p>وحن عليا نحن عليك المحبة لله، آها الله الله أمولاي<i class="ph">W 7en 3liya n7en 3lik lma7abba li Llah, aha Allah Allah amoulay</i></p>
+    <div class="laz">لازمة</div>
+    <p>ما أحلاها ساعة مع الحاضرات، آها الله الله أمولاي<i class="ph">Ma a7lahah sa3a m3a l7adirat, aha Allah Allah amoulay</i></p>
+    <div class="laz">لازمة</div>
+    <p>محلاها ساعة مع المنشدات، آها الله الله أمولاي<i class="ph">Ma7lahah sa3a m3a lmounchidat, aha Allah Allah amoulay</i></p>
+    <div class="laz">لازمة</div>
+    <p>لا غيبة لا نميمة غير النظرة السليمة، آها الله الله أمولاي<i class="ph">La ghiba la nmima ghir nnadra ssalima, aha Allah Allah amoulay</i></p>
+  </article>
+
+  <!-- 11 -->
+  <article class="song">
+    <h2>قومو تمدحو الله</h2>
+    <p class="pair"><span>قومو قومو تمدحو الله</span><span>يالعاشيقات في رسول الله</span><i class="ph">9oumou 9oumou tmdo7ou Allah, ya l3ach9at f Rassoul Allah</i></p>
+    <p>هادي ساعة من ساعات الله يحضر فيها النبي رسول الله<i class="ph">Hadi sa3a men sa3at Allah ya7dar fiha nnabi Rassoul Allah</i></p>
+    <p>الزايرين مكة و المدينة قولو لحبيب الله يشفع فينا<i class="ph">Zzayrine Mekka w lmedina 9oulou l7bib Allah yachfa3 fina</i></p>
+    <p>الزايرين مكة و جبل عرفة قولو حبيب الله يا المصطفى<i class="ph">Zzayrine Mekka w jbel 3arafa 9oulou 7bib Allah ya lmoustafa</i></p>
+    <div class="laz">لازمة</div>
+    <div class="gap"></div>
+    <p>الله الله الله مولانا<i class="ph">Allah Allah Allah moulana</i></p>
+    <p>الحبيب ربي داوينا<i class="ph">L7bib rabbi dawina</i></p>
+    <p>الله الله الله<i class="ph">Allah Allah Allah</i></p>
+    <div class="gap"></div>
+    <p>وانا الملهي في ذنوبي، الله الله<i class="ph">W ana lmelhi f dnoubi, Allah Allah</i></p>
+    <p>و الناس ملهية فيا، الله الله<i class="ph">W nnass melhiya fiya, Allah Allah</i></p>
+    <p>خود لي حقي يا ربي، الله الله<i class="ph">Khoud li 7a9i ya rabbi, Allah Allah</i></p>
+    <p>حتى نشوفو بعنيا، الله الله<i class="ph">7tta nchoufou b3iniya, Allah Allah</i></p>
+    <p>الله الله مولانا، الحبيب ربي داوينا<i class="ph">Allah Allah moulana, l7bib rabbi dawina</i></p>
+  </article>
+
+  <!-- 12 -->
+  <article class="song">
+    <h2>عوالة نمشي للنبي</h2>
+    <p>راني عوالة <b class="x">×٣</b><i class="ph">Rani 3awwala</i></p>
+    <p>و يا حبابي عوالة<i class="ph">W ya 7bibi 3awwala</i></p>
+    <p>عوالة نمشي للنبي و ربي عوين<i class="ph">3awwala nemchi lnnabi w rabbi 3awin</i></p>
+    <div class="gap"></div>
+    <p>أسيادي أحبابي حب النبي فيا<i class="ph">Asyadi a7babi 7ob nnabi fiya</i></p>
+    <p>خلاني هايمة بلا عقل و دموعي مسقية<i class="ph">Khallani haymma bla 3a9l w dmou3i mesqiya</i></p>
+    <div class="laz">لازمة</div>
+    <div class="gap"></div>
+    <p>لالة في الجنة راقدة و الأشراف حداها<i class="ph">Lalla f ljenna ra9da w lachraf 7dahha</i></p>
+    <p>لابسة كسوة مخضرة حيت الله عطاها<i class="ph">Labsa kesswa mkhaddra 7it Allah 3tatha</i></p>
+    <div class="laz">لازمة</div>
+    <div class="gap"></div>
+    <p>لالة فاطمة الزهرة حبيبة بباها<i class="ph">Lalla Fatima zzahra 7bibat bbaha</i></p>
+    <p>جالسة في الجنة مربعة و الحسنين حداها<i class="ph">Jalssa f ljenna mrabb3a w l7assnine 7dahha</i></p>
+    <div class="laz">لازمة</div>
+    <div class="gap"></div>
+    <p>الله الله الله الله يا مولانا<i class="ph">Allah Allah Allah Allah ya moulana</i></p>
+    <p>أرضى الله و النبي يكون معانا<i class="ph">Ardi Allah w nnabi ykoun m3ana</i></p>
+    <div class="gap"></div>
+    <p>رانا عوالة<i class="ph">Rana 3awwala</i></p>
+    <p>عوالة نمشي للنبي<i class="ph">3awwala nemchi lnnabi</i></p>
+    <p>عوالة ونزور المكي<i class="ph">3awwala w nzour lmekki</i></p>
+    <p>عوالة نمشي المدينة<i class="ph">3awwala nemchi lmedina</i></p>
+    <p>عوالة ونزور نبينا<i class="ph">3awwala w nzour nabina</i></p>
+    <p>عوالة نوقف بعرفات<i class="ph">3awwala nou9ef b3arafat</i></p>
+    <p>عوالة تما نتشافى<i class="ph">3awwala tamma ntchafa</i></p>
+    <p>عوالة نمشي و نزورو<i class="ph">3awwala nemchi w nzourou</i></p>
+    <p>عوالة ونشم بخورو<i class="ph">3awwala w nchemm bkhourou</i></p>
+    <p>عوالة نشرب من زمزم<i class="ph">3awwala nchrab men zamzam</i></p>
+    <p>عوالة ينفاحا كربي<i class="ph">3awwala yenfa7a krabi</i></p>
+    <p>عوالة و نشوف النبي<i class="ph">3awwala w nchouf nnabi</i></p>
+    <p>عوالة و نزور النبي<i class="ph">3awwala w nzour nnabi</i></p>
+    <p>عوالة نمشي لمقامو<i class="ph">3awwala nemchi lma9amou</i></p>
+    <p>عوالة نمشي ونزورو<i class="ph">3awwala nemchi w nzourou</i></p>
+    <p>عوالة عوالة يا حبابي عوالة<i class="ph">3awwala 3awwala ya 7bibi 3awwala</i></p>
+    <p>عوالة عوالة يا سيادي عوالة<i class="ph">3awwala 3awwala ya syadi 3awwala</i></p>
+  </article>
+
+  <!-- 13 -->
+  <article class="song">
+    <h2>وسعو الحرم</h2>
+    <p>وسعو الحرم والحرم لينا<i class="ph">Wss3ou l7aram w l7aram lina</i></p>
+    <p>وبأرض الحرم طفنا وصلينا<i class="ph">W bi ard l7aram tfna w sallina</i></p>
+    <div class="gap"></div>
+    <p>والحرم لمين لمين ولمين<i class="ph">W l7aram lmin lmin w lmin</i></p>
+    <p>لسيدنا إبراهيم والطواف لينا<i class="ph">L sidna Ibrahim w ttawaf lina</i></p>
+    <div class="gap"></div>
+    <p>وزمزم لمين لمين ولمين<i class="ph">W zamzam lmin lmin w lmin</i></p>
+    <p>لسيدنا إسماعيل والوضوء لينا<i class="ph">L sidna Isma3il w lwoudou' lina</i></p>
+    <div class="gap"></div>
+    <p>والجلباب لمين لمين ولمين<i class="ph">W ljelbab lmin lmin w lmin</i></p>
+    <p>لجميع المسلمات والحجاب لينا<i class="ph">L jami3 lmouslimat w l7ijab lina</i></p>
+    <div class="gap"></div>
+    <p>والقدس لمين لمين ولمين<i class="ph">W l9ouds lmin lmin w lmin</i></p>
+    <p>لجميع المسلمين والتحرير لينا<i class="ph">L jami3 lmouslimin w ttahrir lina</i></p>
+    <div class="gap"></div>
+    <p>وسعو الحرم والحرم لينا<i class="ph">Wss3ou l7aram w l7aram lina</i></p>
+    <p>وبأرض الحرم طفنا وصلينا<i class="ph">W bi ard l7aram tfna w sallina</i></p>
+  </article>
+
+  <!-- 14 -->
+  <article class="song">
+    <h2>الحمد لله والشكر لله</h2>
+    <p>الحمد لله والشكر لله<i class="ph">L7amdou li Llah w chchoukrou li Llah</i></p>
+    <p>الحمد لله والشكر لله <b class="x">×٢</b><i class="ph">L7amdou li Llah w chchoukrou li Llah</i></p>
+    <p>أزكى صلاتي وسلامي على رسول الله <b class="x">×٢</b><i class="ph">Azka salati w salami 3la Rassoul Allah</i></p>
+    <p>هذه المدينة الله، فيها نبينا الله <b class="x">×٣</b><i class="ph">Hadihi lmedina Allah, fiha nabiyyouna Allah</i></p>
+    <p>أحمد محمد يا عيني نور عينيا <b class="x">×٢</b><i class="ph">A7med Mouhammad ya 3yni nour 3iniya</i></p>
+    <div class="laz">لازمة</div>
+    <div class="gap"></div>
+    <p>صلاة الباري الله، على المختاري الله <b class="x">×٣</b><i class="ph">Salat lbari Allah, 3la lmoukhtari Allah</i></p>
+    <p>هو المصطفى حبيبي ربي أكرمني <b class="x">×٢</b><i class="ph">Houwa lmoustafa 7bibi rabbi akramni</i></p>
+    <div class="laz">لازمة</div>
+    <div class="gap"></div>
+    <p>صلي وسلم الله، على المعلم الله <b class="x">×٣</b><i class="ph">Salli w sellem Allah, 3la lmou3allem Allah</i></p>
+    <p>أحمد محمد نور عينيا <b class="x">×٢</b><i class="ph">A7med Mouhammad nour 3iniya</i></p>
+    <div class="laz">لازمة</div>
+    <div class="gap"></div>
+    <p>أهديك حبي صلاة ربي <b class="x">×٣</b><i class="ph">Ouhdik 7obbi salat rabbi</i></p>
+    <p>مادام قلبي يا سيدي بالذكر حياك <b class="x">×٢</b><i class="ph">Madam 9albi ya sidi bddikr 7ayyak</i></p>
+    <div class="laz">لازمة</div>
+  </article>
+
+</main>
+
+<script src="app.js"></script>
+</body>
+</html>
